@@ -364,6 +364,7 @@ def lexsort_indexer(
             # conversion and pass values directly to np.lexsort.
             arr = extract_array(k, extract_numpy=True)
             if isinstance(arr, np.ndarray) and arr.dtype.kind in "fiub":
+		na_key = None
                 if arr.dtype.kind == "f":
                     # For float dtypes, np.lexsort sorts NaN to the end.
                     mask = np.isnan(arr)
